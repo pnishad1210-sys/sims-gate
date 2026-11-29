@@ -106,6 +106,16 @@ function getBranchTheme(branch?: string, title?: string) {
       dots: ["#34D399", "#10B981", "#F59E0B", "#38BDF8"],
     };
   }
+  if (t.includes("UGC NET") || t.includes("CSIR NET") || b === "GEN" || b === "OTHER") {
+    return {
+      gradient: "from-slate-900 via-[#15271E] to-slate-900",
+      accent: "#C5A059",
+      label: "UGC NET / Research",
+      code: "NET",
+      icon: GraduationCap,
+      dots: ["#C5A059", "#34D399", "#38BDF8", "#F59E0B"],
+    };
+  }
   return {
     gradient: "from-slate-900 via-[#1E293B] to-slate-900",
     accent: "#C5A059",

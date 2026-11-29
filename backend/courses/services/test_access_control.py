@@ -55,6 +55,11 @@ BRANCH_NORMALIZATION_MAP = {
     # MATHS
     "MATHS": "MATHS",
     "MATHEMATICS": "MATHS",
+    # GEN / OTHER (Interdisciplinary / UGC NET)
+    "GEN": "GEN",
+    "GENERAL": "GEN",
+    "GENERAL / INTERDISCIPLINARY": "GEN",
+    "OTHER": "OTHER",
     "ALL": "ALL",
 }
 
@@ -426,6 +431,9 @@ def get_test_listing_categories_for_student(user: User, course_id: int = None, c
     if not user or not user.is_authenticated:
         return empty_resp
 
+    is_staff_or_admin = bool(
+        user.is_staff or user.is_superuser or getattr(user, "role", "") in ["admin", "teacher"]
+    )
     student_branches = get_student_enrolled_branches(user)
     purchases = get_student_active_purchases(user)
     purchased_course_ids = purchases["purchased_course_ids"]
@@ -435,13 +443,13 @@ def get_test_listing_categories_for_student(user: User, course_id: int = None, c
     attempts_map = {att.test_id: att for att in student_attempts}
     completed_test_ids = {att.test_id for att in student_attempts if att.status == "COMPLETED"}
 
-    # All published tests matching student's branch
+    # All published tests: staff/admin see all published tests; students match branch or ALL
     tests_qs = TestSeriesItem.objects.filter(
         is_active=True,
         test_status="PUBLISHED"
-    ).filter(
-        Q(branch__in=student_branches) | Q(branch="ALL")
     ).select_related("course")
+    if not is_staff_or_admin:
+        tests_qs = tests_qs.filter(Q(branch__in=student_branches) | Q(branch="ALL"))
 
     if course_id:
         tests_qs = tests_qs.filter(course_id=course_id)
@@ -456,8 +464,8 @@ def get_test_listing_categories_for_student(user: User, course_id: int = None, c
     completed_tests = []
 
     for test in tests_qs:
-        # Check purchase eligibility: for RESTRICTED tests, course must be purchased
-        if test.visibility_status == "RESTRICTED":
+        # Check purchase eligibility: for RESTRICTED tests, non-staff must have purchased course
+        if not is_staff_or_admin and test.visibility_status == "RESTRICTED":
             if test.course_id:
                 if test.course_id not in purchased_course_ids:
                     continue

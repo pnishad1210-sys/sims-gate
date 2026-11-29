@@ -63,6 +63,16 @@ interface CourseDetail {
   thumbnail_url: string;
   features: string;
   modules: ModuleItem[];
+  mock_tests?: {
+    id: number;
+    title: string;
+    test_type: string;
+    total_questions: number;
+    total_marks: number;
+    duration_minutes: number;
+    negative_marking: string;
+    paper_pdf_url?: string;
+  }[];
   is_enrolled?: boolean;
 }
 
@@ -172,7 +182,7 @@ function CourseDetailContent() {
 
   const formattedFee = Number(course.price).toLocaleString("en-IN");
   const featureList = course.features
-    ? course.features.split(",").map((f) => f.trim())
+    ? course.features.split(/[\n,]+/).map((f) => f.trim()).filter(Boolean)
     : [
         "150+ In-Depth Theory & Derivation Lectures",
         "Handwritten Ex-IITian Faculty Notes (PDF)",
@@ -400,6 +410,44 @@ function CourseDetailContent() {
                       </div>
                     );
                   })
+                ) : course.mock_tests && course.mock_tests.length > 0 ? (
+                  <div className="space-y-3">
+                    {course.mock_tests.map((mt, idx) => (
+                      <div
+                        key={mt.id || idx}
+                        className="p-4 sm:p-5 bg-white rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2">
+                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#0F4336]/10 text-[#0F4336]">
+                              {mt.test_type}
+                            </span>
+                            <span className="text-xs text-slate-500 font-medium">
+                              {mt.total_questions} Qs · {mt.total_marks} Marks · {mt.duration_minutes} Mins
+                            </span>
+                          </div>
+                          <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                            {mt.title}
+                          </h3>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          {isStudentEnrolled ? (
+                            <Link
+                              href={`/test-series?test_id=${mt.id}`}
+                              className="px-4 py-2 rounded-xl bg-[#0F4336] hover:bg-[#152E4D] text-white text-xs font-bold transition-colors"
+                            >
+                              Launch CBT Exam &rarr;
+                            </Link>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">
+                              <Lock className="size-3.5" />
+                              <span>Included on Enrollment</span>
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 ) : (
                   <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 text-slate-500 text-sm">
                     Curriculum outline is being finalized by faculty leads.

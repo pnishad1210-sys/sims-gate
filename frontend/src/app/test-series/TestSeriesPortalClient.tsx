@@ -7,6 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
 import RazorpayCheckoutModal from "@/components/RazorpayCheckoutModal";
 import CbtProctoredExamModal from "@/components/CbtProctoredExamModal";
+import MathText from "@/components/MathText";
 import type { Course } from "@/components/CourseCard";
 import {
   Award,
@@ -292,7 +293,7 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
       category: "TEST_SERIES",
       is_active: true,
       description: other.description,
-      exam_name: "GATE 2026/2027",
+      exam_name: /ugc\s*net|csir\s*net/i.test(other.title) ? "UGC NET / SET" : "GATE 2026/2027",
       total_lectures: other.total_tests,
     };
     setSelectedCourseForCheckout(courseObj);
@@ -925,7 +926,7 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-900 border border-amber-200">
-                        GATE {series.branch}
+                        {/ugc\s*net/i.test(series.title) ? "UGC NET" : /csir\s*net/i.test(series.title) ? "CSIR NET" : "GATE"} {series.branch}
                       </span>
                       <span className="text-xs font-semibold text-slate-500">
                         {series.duration}
@@ -1067,9 +1068,9 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
                             </span>
                           </div>
 
-                          <p className="text-xs text-slate-800 font-medium whitespace-pre-wrap leading-relaxed">
-                            {q.question_text}
-                          </p>
+                          <div className="text-xs text-slate-800 font-medium leading-relaxed">
+                            <MathText content={q.question_text} />
+                          </div>
 
                           {/* Options */}
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1079,7 +1080,7 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
                                 q.correct_answer.includes("A") ? "border-emerald-500 bg-emerald-50/50 text-emerald-950 font-bold" : "border-slate-200 text-slate-700",
                                 q.student_answer.includes("A") && !q.correct_answer.includes("A") && "border-rose-400 bg-rose-50/50 text-rose-900"
                               )}>
-                                (A) {q.option_a}
+                                (A) <MathText content={q.option_a} />
                               </div>
                             )}
                             {q.option_b && (
@@ -1088,7 +1089,7 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
                                 q.correct_answer.includes("B") ? "border-emerald-500 bg-emerald-50/50 text-emerald-950 font-bold" : "border-slate-200 text-slate-700",
                                 q.student_answer.includes("B") && !q.correct_answer.includes("B") && "border-rose-400 bg-rose-50/50 text-rose-900"
                               )}>
-                                (B) {q.option_b}
+                                (B) <MathText content={q.option_b} />
                               </div>
                             )}
                             {q.option_c && (
@@ -1097,7 +1098,7 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
                                 q.correct_answer.includes("C") ? "border-emerald-500 bg-emerald-50/50 text-emerald-950 font-bold" : "border-slate-200 text-slate-700",
                                 q.student_answer.includes("C") && !q.correct_answer.includes("C") && "border-rose-400 bg-rose-50/50 text-rose-900"
                               )}>
-                                (C) {q.option_c}
+                                (C) <MathText content={q.option_c} />
                               </div>
                             )}
                             {q.option_d && (
@@ -1106,7 +1107,7 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
                                 q.correct_answer.includes("D") ? "border-emerald-500 bg-emerald-50/50 text-emerald-950 font-bold" : "border-slate-200 text-slate-700",
                                 q.student_answer.includes("D") && !q.correct_answer.includes("D") && "border-rose-400 bg-rose-50/50 text-rose-900"
                               )}>
-                                (D) {q.option_d}
+                                (D) <MathText content={q.option_d} />
                               </div>
                             )}
                           </div>
@@ -1121,7 +1122,7 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
                           {q.explanation && (
                             <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-100 text-xs text-slate-800 leading-relaxed">
                               <strong className="text-amber-900 block mb-0.5">Faculty Explanation:</strong>
-                              {q.explanation}
+                              <MathText content={q.explanation} className="block" />
                             </div>
                           )}
                         </div>

@@ -112,7 +112,10 @@ export default function TestSeriesSection({ courses }: TestSeriesSectionProps) {
             activeCourses.map((course) => {
               const examName =
                 course.exam_name || (course.branch ? `GATE ${course.branch}` : "GATE Engineering");
-              const testSeriesTitle = `${course.title.replace(/ Complete Course/i, "")} Test Series`;
+              const cleanTitle = course.title.replace(/ Complete Course/i, "");
+              const testSeriesTitle = /test\s*series/i.test(cleanTitle)
+                ? cleanTitle
+                : `${cleanTitle} Test Series`;
               const formattedPrice = Number(course.price).toLocaleString("en-IN");
 
               return (
@@ -250,7 +253,9 @@ export default function TestSeriesSection({ courses }: TestSeriesSectionProps) {
             <div className="modal-body">
               <div className="modal-course-summary">
                 <h3 id="modal-ts-title" className="modal-title">
-                  {activeModalCourse.title} — Test Series
+                  {/test\s*series/i.test(activeModalCourse.title)
+                    ? activeModalCourse.title
+                    : `${activeModalCourse.title} — Test Series`}
                 </h3>
                 <span className="modal-exam-tag">
                   {activeModalCourse.exam_name || "GATE Examination Benchmark"}
@@ -269,8 +274,13 @@ export default function TestSeriesSection({ courses }: TestSeriesSectionProps) {
                   <ul className="curriculum-list">
                     <li>• <strong>Tier I: Topic Drill Tests</strong> — High-yield concept checkpoints following each classroom chapter.</li>
                     <li>• <strong>Tier II: Subject Integration</strong> — Multi-topic combined tests evaluating cross-concept synthesis.</li>
-                    <li>• <strong>Tier III: Full-Length Mocks</strong> — 65 questions, 100 marks, 180 minutes under strict GATE conditions.</li>
-                    <li>• <strong>Calculators:</strong> In-portal official Virtual Scientific Calculator interface.</li>
+                    <li>
+                      • <strong>Tier III: Full-Length Mocks</strong> —{" "}
+                      {/ugc\s*net|csir\s*net/i.test(activeModalCourse.title)
+                        ? "100 questions, 200 marks, 120 minutes under strict NTA UGC NET Paper-II conditions (Zero Negative Marking)."
+                        : "65 questions, 100 marks, 180 minutes under strict GATE conditions."}
+                    </li>
+                    <li>• <strong>Calculators &amp; Formula Engine:</strong> In-portal scientific calculator &amp; KaTeX math rendering.</li>
                   </ul>
                 </div>
 

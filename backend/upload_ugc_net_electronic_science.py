@@ -236,14 +236,15 @@ def main():
     )
     print(f"Exam: {net_exam.name} ({net_exam.code})")
 
-    # 2. Create Course for Electronic Science
-    course, created = Course.objects.get_or_create(
+    # 2. Create/Update Course for Electronic Science
+    course, created = Course.objects.update_or_create(
         slug="ugc-net-2026-test-series-electronic-science",
         defaults={
             "exam": net_exam,
             "title": "UGC NET 2026 Test Series — Electronic Science (Subject Code: 88)",
             "branch": "ECE",
-            "category": "Test Series",
+            "category": "TEST_SERIES",
+            "exam_name": "UGC NET (Code 88)",
             "description": (
                 "Comprehensive UGC NET / NTA Electronic Science (Subject Code: 88) Paper II Test Series. "
                 "Covers all 10 core units: Semiconductor Devices, IC Fabrication, Network Theory & Signals, "
@@ -327,6 +328,7 @@ def main():
                     "status": "AVAILABLE",
                     "test_status": "PUBLISHED",
                     "visibility_status": "PUBLIC",
+                    "test_destination": "TEST_SERIES_PORTAL",
                     "order": set_num,
                     "is_active": True,
                 }
@@ -363,7 +365,7 @@ def main():
                 tq = TestQuestion(
                     test=test_item,
                     question_number=qnum,
-                    section="PAPER_II",
+                    section="CORE",
                     question_type="MCQ",
                     language="English",
                     question_text=details['stem'],

@@ -28,6 +28,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import type { User as AuthUser } from "@/context/AuthContext";
+import MathText from "./MathText";
 
 export type QuestionStatus =
   | "NOT_VISITED"
@@ -1096,7 +1097,9 @@ export default function CbtProctoredExamModal({
                       </span>
                     </div>
 
-                    <p className="text-sm font-medium text-slate-900 leading-relaxed">{getCleanQuestionText(q.question_text)}</p>
+                    <div className="text-sm font-medium text-slate-900 leading-relaxed">
+                      <MathText content={getCleanQuestionText(q.question_text)} />
+                    </div>
 
                     {(() => {
                       const dUrl = getQuestionDiagramUrl(q);
@@ -1121,7 +1124,7 @@ export default function CbtProctoredExamModal({
                     {q.explanation && (
                       <div className="mt-3 p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed">
                         <strong className="text-[#0F4336] block mb-1">Faculty Verified Derivation:</strong>
-                        {q.explanation}
+                        <MathText content={q.explanation} className="block" />
                       </div>
                     )}
                   </div>
@@ -1228,7 +1231,7 @@ export default function CbtProctoredExamModal({
 
               {/* Question Formulation Text */}
               <div className="text-base text-slate-900 font-medium leading-relaxed font-sans pt-1">
-                {getCleanQuestionText(currentQ.question_text)}
+                <MathText content={getCleanQuestionText(currentQ.question_text)} className="block" />
               </div>
 
               {/* High-Resolution Diagram / Circuit / Schematic Display */}
@@ -1292,7 +1295,7 @@ export default function CbtProctoredExamModal({
                         >
                           {optLetter}
                         </span>
-                        <span className="leading-relaxed">{optText}</span>
+                        <MathText content={optText} className="leading-relaxed" />
                       </button>
                     );
                   })}

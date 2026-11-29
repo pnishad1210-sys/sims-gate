@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useTransition } from "react";
 import Link from "next/link";
+import MathText from "./MathText";
 
 interface ChallengeQuestion {
   id: number;
@@ -719,9 +720,9 @@ export default function DailyPyqCard() {
                     Question #{activeQIndex + 1} ({currentQ.marks} Marks):
                   </span>
                 </div>
-                <p className="font-serif text-base sm:text-xl font-bold text-[#0B192C] leading-relaxed">
-                  {currentQ.question_text}
-                </p>
+                <div className="font-serif text-base sm:text-xl font-bold text-[#0B192C] leading-relaxed">
+                  <MathText content={currentQ.question_text} />
+                </div>
               </div>
 
               {/* 4 Interactive Options (A, B, C, D) */}
@@ -759,7 +760,9 @@ export default function DailyPyqCard() {
                       >
                         {opt.label}
                       </span>
-                      <span className="flex-1">{opt.text}</span>
+                      <span className="flex-1">
+                        <MathText content={opt.text} />
+                      </span>
                       {isAnswered && isThisCorrect && (
                         <span className="text-[#0F4336] font-bold text-xs">✔ +2</span>
                       )}
@@ -831,9 +834,9 @@ export default function DailyPyqCard() {
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-mono bg-white p-3.5 rounded-xl border border-slate-200">
-                    {currentQ.explanation}
-                  </p>
+                  <div className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans bg-white p-3.5 rounded-xl border border-slate-200">
+                    <MathText content={currentQ.explanation} />
+                  </div>
 
                   {currentQ.shortcut_tip && (
                     <div className="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200/70 text-xs text-amber-900 leading-relaxed">

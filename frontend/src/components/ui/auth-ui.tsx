@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import * as React from "react";
 import { useState, useId, useEffect, useRef } from "react";
 import Image from "next/image";
@@ -433,7 +435,7 @@ function SignInForm({
 
   const handleRedirect = (authedUser: any) => {
     if (authedUser?.is_staff) {
-      window.location.href = "http://127.0.0.1:8000/admin/";
+      window.location.href = `${API_BASE_URL}/admin/`;
       return;
     }
     if (authedUser?.role === "teacher") {
@@ -473,7 +475,7 @@ function SignInForm({
 
     try {
       const devMeta = getClientDeviceMetadata();
-      const res = await fetch("http://127.0.0.1:8000/api/auth/login/", {
+      const res = await fetch(`${API_BASE_URL}/api/auth/login/`, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...getDeviceHeaders() },
         body: JSON.stringify({
@@ -705,7 +707,7 @@ function SignUpForm({
 
   const handleRedirect = (authedUser: any) => {
     if (authedUser?.is_staff) {
-      window.location.href = "http://127.0.0.1:8000/admin/";
+      window.location.href = `${API_BASE_URL}/admin/`;
       return;
     }
     if (authedUser?.role === "teacher") {
@@ -772,7 +774,7 @@ function SignUpForm({
 
     try {
       const devMeta = getClientDeviceMetadata();
-      const res = await fetch("http://127.0.0.1:8000/api/auth/register/", {
+      const res = await fetch(`${API_BASE_URL}/api/auth/register/`, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...getDeviceHeaders() },
         body: JSON.stringify({

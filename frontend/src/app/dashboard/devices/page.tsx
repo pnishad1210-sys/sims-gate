@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect } from "react";
 import {
   ShieldCheck,
@@ -63,7 +65,7 @@ export default function MyDevicesPage() {
     setIsLoading(true);
     try {
       const currentDeviceId = getOrCreateDeviceId();
-      const res = await fetch(`http://127.0.0.1:8000/api/security/my-devices/?current_device_id=${encodeURIComponent(currentDeviceId)}&user_id=${user?.id || ""}`, {
+      const res = await fetch(`${API_BASE_URL}/api/security/my-devices/?current_device_id=${encodeURIComponent(currentDeviceId)}&user_id=${user?.id || ""}`, {
         headers: getDeviceHeaders(),
         credentials: "include",
       });
@@ -112,7 +114,7 @@ export default function MyDevicesPage() {
     setSubmitMessage(null);
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/security/request-device-replacement/", {
+      const res = await fetch(`${API_BASE_URL}/api/security/request-device-replacement/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

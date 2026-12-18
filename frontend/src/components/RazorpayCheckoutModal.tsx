@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -90,7 +92,7 @@ export default function RazorpayCheckoutModal({
 
     try {
       // 1. Create order on Django backend
-      const res = await fetch("http://127.0.0.1:8000/api/courses/checkout/create-order/", {
+      const res = await fetch(`${API_BASE_URL}/api/courses/checkout/create-order/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -206,7 +208,7 @@ export default function RazorpayCheckoutModal({
     payment_method?: string;
   }) => {
     try {
-      const verifyRes = await fetch("http://127.0.0.1:8000/api/courses/checkout/verify-payment/", {
+      const verifyRes = await fetch(`${API_BASE_URL}/api/courses/checkout/verify-payment/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

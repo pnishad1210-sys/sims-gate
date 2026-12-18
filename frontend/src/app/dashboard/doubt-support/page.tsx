@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect } from "react";
 import { 
   HelpCircle, 
@@ -78,7 +80,7 @@ export default function DoubtSupportPage() {
       }
       try {
         setLoadingEnrollments(true);
-        const res = await fetch(`http://127.0.0.1:8000/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`);
+        const res = await fetch(`${API_BASE_URL}/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`);
         if (res.ok) {
           const data = await res.json();
           setEnrollments(data.enrollments || []);
@@ -132,7 +134,7 @@ export default function DoubtSupportPage() {
 
   const fetchDoubts = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/dashboard/doubt-support/");
+      const res = await fetch(`${API_BASE_URL}/api/dashboard/doubt-support/`);
       if (res.ok) {
         const data = await res.json();
         setQueries(data.results || data || []);
@@ -146,7 +148,7 @@ export default function DoubtSupportPage() {
 
   const fetchFacultySlots = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/dashboard/doubt-support/faculty-availability/");
+      const res = await fetch(`${API_BASE_URL}/api/dashboard/doubt-support/faculty-availability/`);
       if (res.ok) {
         const data = await res.json();
         const slots: FacultySlot[] = data.results || data || [];
@@ -162,7 +164,7 @@ export default function DoubtSupportPage() {
 
   const fetchWhatsAppConfig = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/dashboard/doubt-support/config/");
+      const res = await fetch(`${API_BASE_URL}/api/dashboard/doubt-support/config/`);
       if (res.ok) {
         const data = await res.json();
         setWhatsappConfig(data);
@@ -189,7 +191,7 @@ export default function DoubtSupportPage() {
         ? `${user.first_name} ${user.last_name || ""}`.trim()
         : user?.username || "SIMS Student";
 
-      const res = await fetch("http://127.0.0.1:8000/api/dashboard/doubt-support/", {
+      const res = await fetch(`${API_BASE_URL}/api/dashboard/doubt-support/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -227,7 +229,7 @@ export default function DoubtSupportPage() {
       const chosenTime = slot ? slot.time_slot : "04:30 PM – 05:30 PM";
       const chosenFaculty = slot ? slot.faculty_name : selectedFaculty;
 
-      const res = await fetch(`http://127.0.0.1:8000/api/dashboard/doubt-support/${activeDoubt.id}/request-session/`, {
+      const res = await fetch(`${API_BASE_URL}/api/dashboard/doubt-support/${activeDoubt.id}/request-session/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

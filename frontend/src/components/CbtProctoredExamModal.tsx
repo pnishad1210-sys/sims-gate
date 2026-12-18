@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect, useRef } from "react";
 import {
   Video,
@@ -59,8 +61,8 @@ export interface Question {
 function resolveMediaUrl(url?: string): string {
   if (!url) return "";
   if (url.startsWith("http://") || url.startsWith("https://")) return url;
-  if (url.startsWith("/")) return `http://127.0.0.1:8000${url}`;
-  return `http://127.0.0.1:8000/media/${url}`;
+  if (url.startsWith("/")) return `${API_BASE_URL}${url}`;
+  return `${API_BASE_URL}/media/${url}`;
 }
 
 function getQuestionDiagramUrl(q?: Question | any): string | null {
@@ -746,7 +748,7 @@ export default function CbtProctoredExamModal({
     });
 
     try {
-      fetch(`http://127.0.0.1:8000/api/dashboard/test-series/${test.id}/submit-attempt/`, {
+      fetch(`${API_BASE_URL}/api/dashboard/test-series/${test.id}/submit-attempt/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

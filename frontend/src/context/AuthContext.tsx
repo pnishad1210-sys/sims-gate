@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
 import AuthModal from "@/components/AuthModal";
 import DeviceLimitExceededModal from "@/components/DeviceLimitExceededModal";
@@ -89,7 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             });
 
             try {
-              const res = await fetch(`http://127.0.0.1:8000/api/auth/me/?user_id=${parsed.id}`, {
+              const res = await fetch(`${API_BASE_URL}/api/auth/me/?user_id=${parsed.id}`, {
                 credentials: "include",
               });
               if (res.ok) {

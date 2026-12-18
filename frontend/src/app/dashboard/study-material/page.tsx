@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import AcademicLockedOverlay from "@/components/AcademicLockedOverlay";
@@ -46,7 +48,7 @@ export default function StudyMaterialPage() {
       }
       try {
         setLoadingEnrollments(true);
-        const res = await fetch(`http://127.0.0.1:8000/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`);
+        const res = await fetch(`${API_BASE_URL}/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`);
         if (res.ok) {
           const data = await res.json();
           setEnrollments(data.enrollments || []);
@@ -79,7 +81,7 @@ export default function StudyMaterialPage() {
       try {
         setLoading(true);
         const userParam = user?.id ? `?user_id=${user.id}` : "";
-        const res = await fetch(`http://127.0.0.1:8000/api/dashboard/study-material/${userParam}`);
+        const res = await fetch(`${API_BASE_URL}/api/dashboard/study-material/${userParam}`);
         if (res.ok) {
           const data = await res.json();
           setMaterials(data.results || data || []);

@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState } from "react";
 import {
   ShieldAlert,
@@ -64,7 +66,7 @@ export default function DeviceLimitExceededModal({
     setIsSubmitting(true);
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/security/request-device-replacement/", {
+      const res = await fetch(`${API_BASE_URL}/api/security/request-device-replacement/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

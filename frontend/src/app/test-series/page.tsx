@@ -1,10 +1,11 @@
+import { API_BASE_URL } from "@/lib/api";
 import React, { Suspense } from "react";
 import TestSeriesPortalClient from "./TestSeriesPortalClient";
 import type { Course } from "@/components/CourseCard";
 
 async function getCourses(): Promise<Course[]> {
   try {
-    const response = await fetch("http://127.0.0.1:8000/api/courses/", { cache: "no-store" });
+    const response = await fetch(`${API_BASE_URL}/api/courses/`, { cache: "no-store" });
     if (!response.ok) return [];
     const data = await response.json();
     const list = Array.isArray(data) ? data : data.results ?? data.value ?? [];

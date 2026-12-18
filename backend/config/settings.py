@@ -55,6 +55,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -97,6 +98,21 @@ DATABASES = {
         "PORT": os.getenv("DB_PORT", "5432"),
     }
 }
+if os.getenv("DATABASE_URL"):
+    try:
+        import dj_database_url
+        _db_url = os.getenv("DATABASE_URL", "")
+        _is_pooler = ":6543" in _db_url or "pooler.supabase.com" in _db_url
+        DATABASES["default"] = dj_database_url.config(
+            default=_db_url,
+            conn_max_age=0 if _is_pooler else 600,
+            ssl_require=True,
+        )
+        if _is_pooler:
+            DATABASES["default"].setdefault("OPTIONS", {})
+            DATABASES["default"]["OPTIONS"]["prepare_threshold"] = None
+    except ImportError:
+        pass
 
 
 # Password validation
@@ -155,6 +171,11 @@ MAILERS = {
 }
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', os.getenv('EMAIL_HOST_USER') or 'noreply@simsgate.in')
 
+_env_cors = [o.strip().rstrip("/") for o in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",") if o.strip()]
+_frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+if _frontend_url and _frontend_url not in _env_cors:
+    _env_cors.append(_frontend_url)
+
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
@@ -162,12 +183,21 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3001",
     "http://localhost:3002",
     "http://127.0.0.1:3002",
+    *_env_cors,
 ]
 
 CORS_ALLOWED_ORIGIN_REGEXES = [
     r"^http://localhost:\d+$",
     r"^http://127\.0\.0\.1:\d+$",
+    r"^https://.*\.vercel\.app$",
 ]
+
+_env_csrf = [o.strip().rstrip("/") for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
+if _frontend_url and _frontend_url not in _env_csrf:
+    _env_csrf.append(_frontend_url)
+_render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if _render_hostname:
+    _env_csrf.append(f"https://{_render_hostname}")
 
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:3000",
@@ -178,6 +208,7 @@ CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1:3002",
     "http://localhost:8000",
     "http://127.0.0.1:8000",
+    *_env_csrf,
 ]
 
 # Persistent Admin & User Session Settings
@@ -190,6 +221,7 @@ SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_SAMESITE = 'Lax'
 
 if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "True") == "True"
     SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "31536000"))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True

@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -99,7 +101,7 @@ export default function LiveClassesPage() {
           queryParams.append("course_id", String(selectedCourseId));
         }
 
-        const res = await fetch(`http://127.0.0.1:8000/api/dashboard/live-lectures/?${queryParams.toString()}`);
+        const res = await fetch(`${API_BASE_URL}/api/dashboard/live-lectures/?${queryParams.toString()}`);
         if (res.ok) {
           const data = await res.json();
           if (!isCancelled) {

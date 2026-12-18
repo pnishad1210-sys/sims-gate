@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect, Suspense } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -97,7 +99,7 @@ function CourseDetailContent() {
       try {
         setLoading(true);
         const userParam = user?.id ? `?user_id=${user.id}` : "";
-        const res = await fetch(`http://127.0.0.1:8000/api/courses/${slug}/${userParam}`);
+        const res = await fetch(`${API_BASE_URL}/api/courses/${slug}/${userParam}`);
         if (res.ok) {
           const data = await res.json();
           setCourse(data);
@@ -107,7 +109,7 @@ function CourseDetailContent() {
             setIsStudentEnrolled(true);
           } else if (user?.id) {
             // Check student enrollments
-            const enrollRes = await fetch(`http://127.0.0.1:8000/api/courses/my-enrollments/?user_id=${user.id}`);
+            const enrollRes = await fetch(`${API_BASE_URL}/api/courses/my-enrollments/?user_id=${user.id}`);
             if (enrollRes.ok) {
               const enrollData = await enrollRes.json();
               const list = enrollData.enrollments || [];

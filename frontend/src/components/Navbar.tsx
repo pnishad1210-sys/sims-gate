@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -382,7 +384,7 @@ export default function Navbar() {
               {/* Administrator Role */}
               {(user.is_superuser || user.role === "admin" || (user.is_staff && user.role !== "teacher")) && (
                 <a
-                  href="http://127.0.0.1:8000/admin/"
+                  href={`${API_BASE_URL}/admin/`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="nav-btn-admin-portal"

@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -72,7 +74,7 @@ export default function CourseCatalogPage() {
         const userParam = user?.id ? `?user_id=${user.id}` : "";
 
         // 1. Fetch courses
-        const coursesRes = await fetch(`http://127.0.0.1:8000/api/courses/${userParam}`);
+        const coursesRes = await fetch(`${API_BASE_URL}/api/courses/${userParam}`);
         if (coursesRes.ok) {
           const data = await coursesRes.json();
           const list: CourseItem[] = Array.isArray(data) ? data : data.results || [];
@@ -81,7 +83,7 @@ export default function CourseCatalogPage() {
 
         // 2. Fetch student's actual enrollments from PostgreSQL
         if (user?.id) {
-          const enrollRes = await fetch(`http://127.0.0.1:8000/api/courses/my-enrollments/?user_id=${user.id}`);
+          const enrollRes = await fetch(`${API_BASE_URL}/api/courses/my-enrollments/?user_id=${user.id}`);
           if (enrollRes.ok) {
             const enrollData = await enrollRes.json();
             const list = enrollData.enrollments || [];

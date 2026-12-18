@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -263,7 +265,7 @@ export default function DashboardLayout({
 
                   {user?.is_staff && (
                     <a
-                      href="http://127.0.0.1:8000/admin/"
+                      href={`${API_BASE_URL}/admin/`}
                       target="_blank"
                       rel="noreferrer"
                       className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium text-xs sm:text-sm"

@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -131,7 +133,7 @@ export default function TimetablePage() {
       }
       try {
         setLoadingEnrollments(true);
-        const res = await fetch(`http://127.0.0.1:8000/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`);
+        const res = await fetch(`${API_BASE_URL}/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`);
         if (res.ok) {
           const data = await res.json();
           setEnrollments(data.enrollments || []);
@@ -201,7 +203,7 @@ export default function TimetablePage() {
       setLoading(true);
       try {
         const branchParam = selectedBranch ? `&branch=${selectedBranch}` : "";
-        const res = await fetch(`http://127.0.0.1:8000/api/dashboard/timetable/?week=${currentWeek}${branchParam}`);
+        const res = await fetch(`${API_BASE_URL}/api/dashboard/timetable/?week=${currentWeek}${branchParam}`);
         if (res.ok) {
           const data: TimetablePayload = await res.json();
           if (!isCancelled) {

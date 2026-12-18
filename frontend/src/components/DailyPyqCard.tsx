@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useState, useEffect, useCallback, useTransition } from "react";
 import Link from "next/link";
 import MathText from "./MathText";
@@ -506,7 +508,7 @@ export default function DailyPyqCard() {
   // Load questions from backend API with fallback
   const fetchQuestions = useCallback(async (branch: string) => {
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/courses/daily-challenge/?branch=${branch}&limit=5`, {
+      const res = await fetch(`${API_BASE_URL}/api/courses/daily-challenge/?branch=${branch}&limit=5`, {
         cache: "no-store",
       });
       if (res.ok) {

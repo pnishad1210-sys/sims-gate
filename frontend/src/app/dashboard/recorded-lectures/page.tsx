@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import AcademicLockedOverlay from "@/components/AcademicLockedOverlay";
@@ -43,7 +45,7 @@ export default function RecordedLecturesPage() {
       }
       try {
         setLoadingEnrollments(true);
-        const res = await fetch(`http://127.0.0.1:8000/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`);
+        const res = await fetch(`${API_BASE_URL}/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`);
         if (res.ok) {
           const data = await res.json();
           const list = data.enrollments || [];
@@ -71,7 +73,7 @@ export default function RecordedLecturesPage() {
       try {
         setLoadingContent(true);
         const userParam = user?.id ? `?user_id=${user.id}` : "";
-        const res = await fetch(`http://127.0.0.1:8000/api/courses/${selectedCourseSlug}/${userParam}`);
+        const res = await fetch(`${API_BASE_URL}/api/courses/${selectedCourseSlug}/${userParam}`);
         if (res.ok) {
           const data = await res.json();
           const modules = data.modules || [];

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/lib/api";
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
@@ -29,7 +30,7 @@ import type { Course } from "@/components/CourseCard";
 
 async function getCourses(search: string): Promise<Course[]> {
   try {
-    const url = new URL("http://127.0.0.1:8000/api/courses/");
+    const url = new URL(`${API_BASE_URL}/api/courses/`);
     if (search) url.searchParams.set("search", search);
 
     const response = await fetch(url.toString(), { cache: "no-store" });
@@ -46,7 +47,7 @@ async function getCourses(search: string): Promise<Course[]> {
 
 async function getFaculty(): Promise<Faculty[]> {
   try {
-    const response = await fetch("http://127.0.0.1:8000/api/faculty/", { cache: "no-store" });
+    const response = await fetch(`${API_BASE_URL}/api/faculty/`, { cache: "no-store" });
     if (!response.ok) return [];
     const data = await response.json();
     const list = Array.isArray(data) ? data : data.results ?? [];
@@ -59,7 +60,7 @@ async function getFaculty(): Promise<Faculty[]> {
 
 async function getBatches(): Promise<Batch[]> {
   try {
-    const response = await fetch("http://127.0.0.1:8000/api/batches/", { cache: "no-store" });
+    const response = await fetch(`${API_BASE_URL}/api/batches/`, { cache: "no-store" });
     if (!response.ok) return [];
     const data = await response.json();
     const list = Array.isArray(data) ? data : data.results ?? [];

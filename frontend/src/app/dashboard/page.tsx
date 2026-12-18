@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -129,7 +131,7 @@ export default function DashboardOverviewPage() {
   useEffect(() => {
     async function loadRecommended() {
       try {
-        const res = await fetch("http://127.0.0.1:8000/api/courses/?category=ALL");
+        const res = await fetch(`${API_BASE_URL}/api/courses/?category=ALL`);
         if (res.ok) {
           const data = await res.json();
           const list: AvailableCourse[] = Array.isArray(data) ? data : data.results || [];
@@ -155,7 +157,7 @@ export default function DashboardOverviewPage() {
     async function loadDashboardData() {
       try {
         const userParam = user?.id ? `?user_id=${user.id}` : "";
-        const res = await fetch(`http://127.0.0.1:8000/api/dashboard/overview/${userParam}`);
+        const res = await fetch(`${API_BASE_URL}/api/dashboard/overview/${userParam}`);
         if (res.ok) {
           const data = await res.json();
           const active = data.active_live_class || null;
@@ -199,7 +201,7 @@ export default function DashboardOverviewPage() {
       }
       try {
         setLoadingEnrollments(true);
-        const res = await fetch(`http://127.0.0.1:8000/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`);
+        const res = await fetch(`${API_BASE_URL}/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`);
         if (res.ok) {
           const data = await res.json();
           setEnrollments(data.enrollments || []);

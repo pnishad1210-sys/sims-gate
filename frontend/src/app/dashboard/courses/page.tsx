@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -72,7 +74,7 @@ function MyCoursesContent() {
       }
       try {
         setLoadingMocks(true);
-        const res = await fetch(`http://127.0.0.1:8000/api/dashboard/test-series/?course_id=${selectedEnrollment.course}&user_id=${user.id}`);
+        const res = await fetch(`${API_BASE_URL}/api/dashboard/test-series/?course_id=${selectedEnrollment.course}&user_id=${user.id}`);
         if (res.ok) {
           const data = await res.json();
           setCourseMockTests(Array.isArray(data) ? data : []);
@@ -95,8 +97,8 @@ function MyCoursesContent() {
       try {
         setLoading(true);
         const [enrRes, coursesRes] = await Promise.all([
-          fetch(`http://127.0.0.1:8000/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`),
-          fetch("http://127.0.0.1:8000/api/courses/?category=ALL"),
+          fetch(`${API_BASE_URL}/api/courses/my-enrollments/?user_id=${user.id}&type=COURSE`),
+          fetch(`${API_BASE_URL}/api/courses/?category=ALL`),
         ]);
 
         if (enrRes.ok) {

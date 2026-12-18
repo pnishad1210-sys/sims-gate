@@ -11,3 +11,6 @@ razorpay==2.0.1
 pypdf==6.21.4
 pymupdf==2.0
 reportlab==5.1.0
+gunicorn>=23.0.0
+whitenoise>=6.8.2
+dj-database-url>=2.3.0

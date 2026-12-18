@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -191,7 +193,7 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
     const activeUserId = user?.id || 36;
     try {
       setLoading(true);
-      const res = await fetch(`http://127.0.0.1:8000/api/dashboard/test-series/?user_id=${activeUserId}&view=dashboard`);
+      const res = await fetch(`${API_BASE_URL}/api/dashboard/test-series/?user_id=${activeUserId}&view=dashboard`);
       if (res.ok) {
         const data: DashboardApiResponse = await res.json();
         setDashboardData(data);
@@ -228,7 +230,7 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
     const activeUserId = user?.id || 36;
     try {
       // Fetch full test details with sanitized questions from backend & device verification headers
-      const res = await fetch(`http://127.0.0.1:8000/api/dashboard/test-series/${testItem.id}/?user_id=${activeUserId}`, {
+      const res = await fetch(`${API_BASE_URL}/api/dashboard/test-series/${testItem.id}/?user_id=${activeUserId}`, {
         headers: getDeviceHeaders(),
         credentials: "include",
       });
@@ -259,7 +261,7 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
     try {
       setViewingResultTestId(testId);
       setLoadingResult(true);
-      const res = await fetch(`http://127.0.0.1:8000/api/dashboard/test-series/${testId}/result/?user_id=${user.id}`);
+      const res = await fetch(`${API_BASE_URL}/api/dashboard/test-series/${testId}/result/?user_id=${user.id}`);
       if (res.ok) {
         const data = await res.json();
         setResultData(data);

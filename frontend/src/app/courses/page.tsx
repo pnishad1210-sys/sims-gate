@@ -148,7 +148,7 @@ export default function CourseCatalogPage() {
       <Navbar />
 
       {/* Catalog Hero Banner */}
-      <section className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-[#15271E] via-[#1E3A2F] to-[#15271E] text-white overflow-hidden">
+      <section className="relative pt-10 sm:pt-16 lg:pt-20 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-[#15271E] via-[#1E3A2F] to-[#15271E] text-white overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:16px_16px]" />
 
         <div className="relative max-w-7xl mx-auto text-center space-y-5">
@@ -171,7 +171,7 @@ export default function CourseCatalogPage() {
               <Search className="size-5 text-slate-400 ml-3.5 shrink-0" />
               <input
                 type="text"
-                placeholder="Search courses by subject, exam (e.g. GATE Chemistry, Algorithms, Class 11th)..."
+                placeholder="Search courses, exams, or subjects..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full px-3.5 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-hidden"
@@ -199,7 +199,7 @@ export default function CourseCatalogPage() {
             <span className="drop-shadow-[0_0.5px_0_rgba(255,255,255,0.8)]">Select Program Category</span>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-thin">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
             {CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat.key;
               return (

@@ -517,20 +517,20 @@ function SignInForm({
 
       {/* Two Portal Selection Tabs: Dashboard or Test Portal */}
       <div className="flex flex-col gap-1.5 text-left bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
-        <div className="flex items-center justify-between px-0.5">
-          <span className="text-[11px] font-bold tracking-wider text-[#475569] uppercase">
+        <div className="flex flex-wrap items-center justify-between gap-1 px-0.5">
+          <span className="text-[11px] font-bold tracking-wider text-[#475569] uppercase whitespace-nowrap">
             Sign-In Target:
           </span>
-          <span className="text-[11px] font-bold text-[#8C6D23]">
+          <span className="text-[11px] font-bold text-[#8C6D23] whitespace-nowrap">
             {destination === "dashboard" ? "🎓 Classroom & Batches" : "🏆 CBT Mock Tests"}
           </span>
         </div>
-        <div className="relative grid grid-cols-2 gap-1.5 p-1 bg-white rounded-xl border border-slate-200">
+        <div className="relative grid grid-cols-2 gap-1 p-1 bg-white rounded-xl border border-slate-200">
           <button
             type="button"
             onClick={() => selectDestination("dashboard")}
             className={cn(
-              "relative z-10 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer",
+              "relative z-10 flex items-center justify-center gap-1 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap min-w-0 transition-all duration-200 cursor-pointer",
               destination === "dashboard"
                 ? "text-white"
                 : "text-slate-600 hover:text-slate-900"
@@ -543,14 +543,14 @@ function SignInForm({
                 transition={{ type: "spring", stiffness: 450, damping: 32 }}
               />
             )}
-            <span className="relative z-10">🎓</span>
-            <span className="relative z-10">Dashboard</span>
+            <span className="relative z-10 shrink-0">🎓</span>
+            <span className="relative z-10 truncate">Dashboard</span>
           </button>
           <button
             type="button"
             onClick={() => selectDestination("test-series")}
             className={cn(
-              "relative z-10 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer",
+              "relative z-10 flex items-center justify-center gap-1 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap min-w-0 transition-all duration-200 cursor-pointer",
               destination === "test-series"
                 ? "text-[#0B192C]"
                 : "text-slate-600 hover:text-slate-900"
@@ -563,8 +563,8 @@ function SignInForm({
                 transition={{ type: "spring", stiffness: 450, damping: 32 }}
               />
             )}
-            <span className="relative z-10">🏆</span>
-            <span className="relative z-10">Test Portal</span>
+            <span className="relative z-10 shrink-0">🏆</span>
+            <span className="relative z-10 truncate">Test Portal</span>
           </button>
         </div>
       </div>
@@ -650,7 +650,7 @@ function SignInForm({
           className="text-xs text-[#64748B] hover:text-[#0B192C] font-medium transition-colors cursor-pointer group"
         >
           New aspirant at SIMS GATE?{" "}
-          <span className="font-bold text-[#8C6D23] underline decoration-[#C5A059]/40 underline-offset-4 group-hover:decoration-[#C5A059]">
+          <span className="inline-block whitespace-nowrap font-bold text-[#8C6D23] underline decoration-[#C5A059]/40 underline-offset-4 group-hover:decoration-[#C5A059]">
             Create account →
           </span>
         </button>
@@ -817,40 +817,40 @@ function SignUpForm({
 
       {/* Two Portal Selection Tabs: Dashboard or Test Portal */}
       <div className="flex flex-col gap-1.5 text-left bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
-        <div className="flex items-center justify-between px-0.5">
-          <span className="text-[11px] font-bold tracking-wider text-[#475569] uppercase">
+        <div className="flex flex-wrap items-center justify-between gap-1 px-0.5">
+          <span className="text-[11px] font-bold tracking-wider text-[#475569] uppercase whitespace-nowrap">
             Select Portal Target:
           </span>
-          <span className="text-[11px] font-bold text-[#8C6D23]">
+          <span className="text-[11px] font-bold text-[#8C6D23] whitespace-nowrap">
             {destination === "dashboard" ? "🎓 Classroom & Batches" : "🏆 CBT Mock Tests"}
           </span>
         </div>
-        <div className="grid grid-cols-2 gap-1.5 p-1 bg-white rounded-xl border border-slate-200">
+        <div className="grid grid-cols-2 gap-1 p-1 bg-white rounded-xl border border-slate-200">
           <button
             type="button"
             onClick={() => selectDestination("dashboard")}
             className={cn(
-              "flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer",
+              "flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap min-w-0 transition-all duration-200 cursor-pointer",
               destination === "dashboard"
                 ? "bg-[#0B192C] text-white shadow-sm ring-1 ring-[#0B192C]"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
             )}
           >
-            <span>🎓</span>
-            <span>Dashboard</span>
+            <span className="shrink-0">🎓</span>
+            <span className="truncate">Dashboard</span>
           </button>
           <button
             type="button"
             onClick={() => selectDestination("test-series")}
             className={cn(
-              "flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer",
+              "flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap min-w-0 transition-all duration-200 cursor-pointer",
               destination === "test-series"
                 ? "bg-[#C5A059] text-[#0B192C] shadow-sm ring-1 ring-[#C5A059]"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
             )}
           >
-            <span>🏆</span>
-            <span>Test Portal</span>
+            <span className="shrink-0">🏆</span>
+            <span className="truncate">Test Portal</span>
           </button>
         </div>
       </div>
@@ -916,7 +916,7 @@ function SignUpForm({
               htmlFor="signup-phone"
               className="text-[11px] font-semibold tracking-wider text-[#475569] uppercase"
             >
-              Phone / WhatsApp (10 Digits) *
+              Phone / WhatsApp *
             </label>
             <input
               id="signup-phone"
@@ -1004,7 +1004,7 @@ function SignUpForm({
           className="text-xs text-[#64748B] hover:text-[#0B192C] font-medium transition-colors cursor-pointer group"
         >
           Already registered with us?{" "}
-          <span className="font-bold text-[#8C6D23] underline decoration-[#C5A059]/40 underline-offset-4 group-hover:decoration-[#C5A059]">
+          <span className="inline-block whitespace-nowrap font-bold text-[#8C6D23] underline decoration-[#C5A059]/40 underline-offset-4 group-hover:decoration-[#C5A059]">
             Sign in to portal →
           </span>
         </button>
@@ -1073,12 +1073,12 @@ function AuthFormContainer({
   return (
     <div className="mx-auto flex w-full max-w-[400px] flex-col justify-center px-4 py-3 sm:px-0">
       {/* Awwwards Smooth Segmented Pill Switcher */}
-      <div className="relative mb-5 flex rounded-xl bg-[#F1F5F9] p-1 border border-[#E2E8F0]">
+      <div className="relative mb-5 grid grid-cols-2 rounded-xl bg-[#F1F5F9] p-1 border border-[#E2E8F0]">
         <button
           type="button"
           onClick={() => onToggle(true)}
           className={cn(
-            "relative z-10 flex-1 py-2 text-xs font-bold tracking-wide transition-colors duration-200 text-center cursor-pointer",
+            "relative z-10 min-w-0 py-2 px-1.5 sm:px-2 text-[11px] sm:text-xs font-bold tracking-wide whitespace-nowrap truncate transition-colors duration-200 text-center cursor-pointer",
             isSignIn ? "text-[#0B192C]" : "text-[#64748B] hover:text-[#0B192C]"
           )}
         >
@@ -1088,7 +1088,7 @@ function AuthFormContainer({
           type="button"
           onClick={() => onToggle(false)}
           className={cn(
-            "relative z-10 flex-1 py-2 text-xs font-bold tracking-wide transition-colors duration-200 text-center cursor-pointer",
+            "relative z-10 min-w-0 py-2 px-1.5 sm:px-2 text-[11px] sm:text-xs font-bold tracking-wide whitespace-nowrap truncate transition-colors duration-200 text-center cursor-pointer",
             !isSignIn ? "text-[#0B192C]" : "text-[#64748B] hover:text-[#0B192C]"
           )}
         >
@@ -1205,7 +1205,7 @@ export function AuthUI({
       className={cn(
         "relative w-full overflow-hidden bg-white shadow-2xl transition-all duration-300",
         isModal
-          ? "max-w-5xl rounded-3xl border border-[#CBD5E1]/70 max-h-[92vh] flex flex-col md:grid md:grid-cols-2"
+          ? "max-w-5xl rounded-3xl border border-[#CBD5E1]/70 max-h-[92dvh] flex flex-col md:grid md:grid-cols-2"
           : "min-h-screen md:grid md:grid-cols-2"
       )}
     >
@@ -1225,7 +1225,7 @@ export function AuthUI({
             e.stopPropagation();
             onClose();
           }}
-          className="absolute top-4 right-4 z-30 flex size-9 items-center justify-center rounded-full bg-white/80 text-[#0B192C] shadow-md backdrop-blur-md transition-all duration-200 hover:rotate-90 hover:scale-105 hover:bg-white hover:text-red-600 border border-[#E2E8F0] cursor-pointer"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 flex size-8 sm:size-9 items-center justify-center rounded-full bg-white/95 text-[#0B192C] shadow-md backdrop-blur-md transition-all duration-200 hover:rotate-90 hover:scale-105 hover:bg-white hover:text-red-600 border border-[#E2E8F0] cursor-pointer"
           aria-label="Close authentication window"
         >
           <X className="size-4" />
@@ -1233,15 +1233,17 @@ export function AuthUI({
       )}
 
       {/* LEFT COLUMN: Pure White & Editorial Layout with 3D Wrap-Up Switch */}
-      <div className="flex items-center justify-center p-6 md:p-10 bg-white overflow-y-auto">
-        <AuthFormContainer
-          isSignIn={isSignIn}
-          direction={direction}
-          onToggle={handleToggle}
-          onSuccess={onClose}
-          initialDestination={initialDestination}
-          onDestinationChange={onDestinationChange}
-        />
+      <div className="flex-1 min-h-0 max-h-[92dvh] flex items-start justify-center px-4 pt-12 pb-6 sm:px-6 md:p-10 bg-white overflow-y-auto overscroll-contain">
+        <div className="w-full my-auto">
+          <AuthFormContainer
+            isSignIn={isSignIn}
+            direction={direction}
+            onToggle={handleToggle}
+            onSuccess={onClose}
+            initialDestination={initialDestination}
+            onDestinationChange={onDestinationChange}
+          />
+        </div>
       </div>
 
       {/* RIGHT COLUMN: Permanent Stable Royal Navy Atmosphere + Golden Tree + Falling Leaves */}

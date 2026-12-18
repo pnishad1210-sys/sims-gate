@@ -621,7 +621,7 @@ export default function DailyPyqCard() {
 
         {/* 1. Discipline Selector Tabs */}
         <div className="max-w-4xl mx-auto mb-6">
-          <div className="flex items-center justify-center gap-2 overflow-x-auto pb-2 scrollbar-none px-1">
+          <div className="flex flex-wrap items-center justify-center gap-2 pb-1 px-1">
             {BRANCHES.map((b) => (
               <button
                 key={b.code}

@@ -242,6 +242,11 @@ class CreateRazorpayOrderAPIView(APIView):
             else:
                 raise ValueError("Using local sandbox credentials")
         except Exception:
+            if not settings.DEBUG:
+                return Response(
+                    {"success": False, "error": "Payment gateway is unavailable. Please try again later."},
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE,
+                )
             # Fallback for local sandbox/test simulation if credentials are mock/unactivated
             import time
             razorpay_order_id = f"order_sims_{order.id}_{int(time.time())}"
@@ -354,8 +359,12 @@ class VerifyRazorpayPaymentAPIView(APIView):
                 expected = hmac.new(key_secret.encode(), msg, hashlib.sha256).hexdigest()
                 signature_valid = (expected == razorpay_signature)
         
-        # 2. Local sandbox / simulated test checkout bypass if in test/debug mode
-        if not signature_valid and (settings.DEBUG or razorpay_order_id.startswith("order_sims_") or razorpay_payment_id.startswith("pay_sims_") or razorpay_payment_id.startswith("pay_test_")):
+        # 2. Local sandbox / simulated test checkout bypass ONLY when DEBUG=True
+        if not signature_valid and settings.DEBUG and (
+            razorpay_order_id.startswith("order_sims_")
+            or razorpay_payment_id.startswith("pay_sims_")
+            or razorpay_payment_id.startswith("pay_test_")
+        ):
             signature_valid = True
 
         if not signature_valid:

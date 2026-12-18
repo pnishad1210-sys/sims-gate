@@ -25,7 +25,7 @@ export default function HeroBranchPills() {
           (Select your discipline for instant syllabus &amp; batch details)
         </span>
       </div>
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none -mx-1 px-1">
+      <div className="flex flex-wrap items-center gap-2 pb-1">
         {BRANCHES.map((b) => (
           <button
             key={b.code}

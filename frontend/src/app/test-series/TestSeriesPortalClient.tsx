@@ -413,83 +413,83 @@ export default function TestSeriesPortalClient({ initialCatalogCourses = [] }: T
         <section aria-label="Dashboard Overview Statistics">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {/* 1. Total Available Tests */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs hover:border-slate-300 transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-xs hover:border-slate-300 transition-all">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider leading-tight">
                   Available Tests
                 </span>
-                <div className="size-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                  <FileText className="size-4" />
+                <div className="size-7 sm:size-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                  <FileText className="size-3.5 sm:size-4" />
                 </div>
               </div>
-              <div className="mt-3 flex items-baseline gap-2">
+              <div className="mt-2.5 sm:mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="text-2xl sm:text-3xl font-bold font-serif text-slate-900">
                   {loading ? "..." : summary.total_available}
                 </span>
-                <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] sm:text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md whitespace-nowrap">
                   Ready to Attempt
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 mt-1">Unlocked &amp; published papers</p>
+              <p className="text-[11px] text-slate-500 mt-1.5 leading-snug">Unlocked &amp; published papers</p>
             </div>
 
             {/* 2. Completed Tests */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs hover:border-slate-300 transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-xs hover:border-slate-300 transition-all">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider leading-tight">
                   Completed Tests
                 </span>
-                <div className="size-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
-                  <CheckCircle2 className="size-4" />
+                <div className="size-7 sm:size-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="size-3.5 sm:size-4" />
                 </div>
               </div>
-              <div className="mt-3 flex items-baseline gap-2">
+              <div className="mt-2.5 sm:mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="text-2xl sm:text-3xl font-bold font-serif text-slate-900">
                   {loading ? "..." : summary.completed_tests}
                 </span>
-                <span className="text-[11px] font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] sm:text-[11px] font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md whitespace-nowrap">
                   Evaluated
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 mt-1">Submitted with performance scores</p>
+              <p className="text-[11px] text-slate-500 mt-1.5 leading-snug">Submitted with performance scores</p>
             </div>
 
             {/* 3. Pending Tests */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs hover:border-slate-300 transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-xs hover:border-slate-300 transition-all">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider leading-tight">
                   Pending Tests
                 </span>
-                <div className="size-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
-                  <Clock className="size-4" />
+                <div className="size-7 sm:size-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                  <Clock className="size-3.5 sm:size-4" />
                 </div>
               </div>
-              <div className="mt-3 flex items-baseline gap-2">
+              <div className="mt-2.5 sm:mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="text-2xl sm:text-3xl font-bold font-serif text-slate-900">
                   {loading ? "..." : summary.pending_tests}
                 </span>
-                <span className="text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] sm:text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md whitespace-nowrap">
                   To Complete
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 mt-1">Unattempted published exams</p>
+              <p className="text-[11px] text-slate-500 mt-1.5 leading-snug">Unattempted published exams</p>
             </div>
 
             {/* 4. Upcoming Tests */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs hover:border-slate-300 transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-xs hover:border-slate-300 transition-all">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider leading-tight">
                   Upcoming Tests
                 </span>
-                <div className="size-8 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
-                  <Calendar className="size-4" />
+                <div className="size-7 sm:size-8 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0">
+                  <Calendar className="size-3.5 sm:size-4" />
                 </div>
               </div>
-              <div className="mt-3 flex items-baseline gap-2">
+              <div className="mt-2.5 sm:mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="text-2xl sm:text-3xl font-bold font-serif text-slate-900">
                   {loading ? "..." : summary.upcoming_tests}
                 </span>
-                <span className="text-[11px] font-medium text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] sm:text-[11px] font-medium text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md whitespace-nowrap">
                   Scheduled
                 </span>
               </div>

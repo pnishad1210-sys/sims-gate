@@ -33,7 +33,7 @@ export default function AuthModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22, ease: "easeInOut" }}
-          className="fixed inset-0 z-[999] flex items-center justify-center p-3 sm:p-6 bg-[#071322]/75 backdrop-blur-xl"
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#071322]/75 backdrop-blur-xl"
           onClick={(e) => {
             if (e.target === e.currentTarget) closeAuthModal();
           }}
@@ -46,7 +46,7 @@ export default function AuthModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 14 }}
             transition={{ type: "spring", stiffness: 400, damping: 32 }}
-            className="w-full max-w-5xl max-h-[92vh] overflow-hidden rounded-3xl shadow-2xl"
+            className="w-full max-w-5xl max-h-[92dvh] overflow-hidden rounded-3xl shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <AuthUI

@@ -24,6 +24,7 @@ export default function Navbar() {
   const coursesTimerRef = useRef<NodeJS.Timeout | null>(null);
   const userTimerRef = useRef<NodeJS.Timeout | null>(null);
   const signInTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const signInHoverOpenedAtRef = useRef<number>(0);
 
   const handleCoursesMouseEnter = () => {
     if (coursesTimerRef.current) {
@@ -40,14 +41,23 @@ export default function Navbar() {
   };
 
   const handleSignInMouseEnter = () => {
+    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
     if (signInTimerRef.current) {
       clearTimeout(signInTimerRef.current);
       signInTimerRef.current = null;
     }
-    setSignInDropdownOpen(true);
+    if (!signInDropdownOpen) {
+      signInHoverOpenedAtRef.current = Date.now();
+      setSignInDropdownOpen(true);
+    }
   };
 
   const handleSignInMouseLeave = () => {
+    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
     signInTimerRef.current = setTimeout(() => {
       setSignInDropdownOpen(false);
     }, 200);
@@ -294,9 +304,17 @@ export default function Navbar() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSignInDropdownOpen((prev) => !prev)}
-                    className="px-1 sm:px-1.5 text-[#0F4336] hover:bg-[#0F4336] hover:text-white transition-colors border-l border-[#0F4336]/30 cursor-pointer flex items-center justify-center"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (signInDropdownOpen && Date.now() - signInHoverOpenedAtRef.current < 400) {
+                        return;
+                      }
+                      setSignInDropdownOpen((prev) => !prev);
+                    }}
+                    className="px-1.5 sm:px-1.5 text-[#0F4336] hover:bg-[#0F4336] hover:text-white transition-colors border-l border-[#0F4336]/30 cursor-pointer flex items-center justify-center"
                     aria-label="Choose Sign In Destination Portal"
+                    aria-expanded={signInDropdownOpen}
+                    aria-haspopup="menu"
                     title="Choose Sign In Destination"
                   >
                     <svg className="size-3 sm:size-3.5" viewBox="0 0 20 20" fill="currentColor">
@@ -306,7 +324,7 @@ export default function Navbar() {
                 </div>
 
                 {signInDropdownOpen && (
-                  <div className="absolute right-0 top-full mt-1.5 w-56 rounded-xl bg-white p-1.5 shadow-xl border border-slate-200 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                  <div className="absolute right-0 top-full mt-1.5 w-56 rounded-xl bg-white p-1.5 shadow-xl border border-slate-200 z-[120] animate-in fade-in slide-in-from-top-1 duration-150" role="menu">
                     <button
                       type="button"
                       onClick={() => {
@@ -638,7 +656,7 @@ export default function Navbar() {
     {/* Fullscreen Mobile Navigation Drawer (Covers 100% of Screen — Never Leaves Dashboard Visible Behind) */}
     {mobileMenuOpen && (
       <div
-        className="fixed inset-0 z-[999999] bg-white flex flex-col justify-between overflow-y-auto animate-in fade-in duration-200"
+        className="fixed inset-0 h-[100dvh] z-[999999] bg-white flex flex-col overflow-hidden animate-in fade-in duration-200"
         role="dialog"
         aria-modal="true"
         aria-label="Mobile Navigation Drawer"
@@ -688,8 +706,10 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Navigation Links Body */}
-        <div className="flex-1 px-5 py-4 space-y-1 overflow-y-auto">
+        {/* Scrollable Drawer Body (Links + Bottom Actions together so logged-in footer never crushes nav links) */}
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col justify-between">
+          {/* Navigation Links Body */}
+          <div className="px-5 py-3 space-y-1">
           <Link
             href="/courses"
             className="flex items-center justify-between p-3.5 rounded-xl text-base font-bold text-slate-900 hover:bg-slate-50 border-b border-slate-100 transition-colors"
@@ -761,10 +781,10 @@ export default function Navbar() {
             </div>
             <span className="text-slate-400 text-sm">&rarr;</span>
           </Link>
-        </div>
+          </div>
 
-        {/* Bottom Actions Area */}
-        <div className="p-5 border-t border-slate-200 bg-slate-50 shrink-0 space-y-3" suppressHydrationWarning>
+          {/* Bottom Actions Area */}
+          <div className="p-5 pb-8 border-t border-slate-200 bg-slate-50 shrink-0 space-y-3" suppressHydrationWarning>
           {!mounted || !isAuthenticated || !user ? (
             <div className="space-y-2.5">
               <div className="grid grid-cols-2 gap-2.5">
@@ -844,6 +864,7 @@ export default function Navbar() {
               </button>
             </div>
           )}
+          </div>
         </div>
       </div>
     )}

@@ -67,8 +67,8 @@ export default function TestSeriesSection({ courses }: TestSeriesSectionProps) {
             <div className="ts-header-text">
               <h2 className="ts-section-title">
                 All-India GATE Test Series{" "}
-                <span className="ts-typewriter-slot">
-                  <span className="ts-typewriter-sep">·</span>{" "}
+                <span className="ts-typewriter-slot block sm:inline">
+                  <span className="ts-typewriter-sep hidden sm:inline">·</span>{" "}
                   <TypewriterHeader
                     words={typewriterWords}
                     className="ts-header-typewriter"
